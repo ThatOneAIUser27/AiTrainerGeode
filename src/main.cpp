@@ -42,7 +42,7 @@ static std::filesystem::path savePath(GJGameLevel* level) {
         for (char c : std::string(level->m_levelName))
             if (std::isalnum((unsigned char)c)) name += c;
     }
-    return Mod::get()->getSaveDir() / (name + ".txt");
+    return std::filesystem::path((Mod::get()->getSaveDir() / (name + ".txt")).native());
 }
 
 static void save(Trainer const& t, GJGameLevel* level) {
